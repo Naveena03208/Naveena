@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Student Attendance Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">CLASSROOM MANAGEMENT</p>
+        <h1>Attendance <span>Manager</span></h1>
+        <p class="subtitle">Keep track of your students, one day at a time.</p>
+      </div>
+      <div class="header-mark" aria-hidden="true">✓</div>
+    </header>
+
+    <section class="stats" aria-label="Attendance overview">
+      <article class="stat-card">
+        <span class="stat-label">Total records</span>
+        <strong id="totalCount">0</strong>
+        <span class="stat-note">Attendance entries</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Present</span>
+        <strong id="presentCount">0</strong>
+        <span class="stat-note">Marked present</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Overall attendance</span>
+        <strong id="attendanceRate">0%</strong>
+        <span class="stat-note">Present out of all records</span>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="formTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW ENTRY</p>
+          <h2 id="formTitle">Mark attendance</h2>
+        </div>
+      </div>
+
+      <form id="attendanceForm">
+        <label>
+          Student name
+          <input id="studentName" name="studentName" type="text"
+                 placeholder="e.g. Alex Morgan" maxlength="80" required>
+        </label>
+        <label>
+          Register number
+          <input id="registerNumber" name="registerNumber" type="text"
+                 placeholder="e.g. REG-1042" maxlength="40" required>
+        </label>
+        <label>
+          Date
+          <input id="attendanceDate" name="attendanceDate" type="date" required>
+        </label>
+        <label>
+          Attendance
+          <select id="attendanceStatus" name="attendanceStatus" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Save attendance</button>
+      </form>
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel records-panel" aria-labelledby="recordsTitle">
+      <div class="records-heading">
+        <div>
+          <p class="eyebrow">CLASS REGISTER</p>
+          <h2 id="recordsTitle">Attendance records</h2>
+        </div>
+        <button class="secondary-button" id="generateReport" type="button">
+          Generate report
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Register no.</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+
+      <section class="report-panel" id="reportPanel" aria-live="polite" hidden>
+        <div class="report-heading">
+          <div>
+            <p class="eyebrow">DAILY SUMMARY</p>
+            <h3 id="reportTitle">Attendance report</h3>
+          </div>
+          <button class="secondary-button" id="downloadReport" type="button">
+            Download CSV
+          </button>
+        </div>
+        <p id="reportSummary"></p>
+        <ul id="reportDetails"></ul>
+      </section>
+    </section>
+
+    <footer>Attendance records are saved in this browser.</footer>
+  </main>
+</body>
+</html>
